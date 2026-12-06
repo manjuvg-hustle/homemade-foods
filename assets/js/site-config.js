@@ -20,7 +20,7 @@ window.SITE = {
   // Google Analytics 4 measurement ID (e.g. 'G-XXXXXXXXXX'). Leave '' to turn off.
   gaId: '',
   // Google Search Console verification code (the content="..." value). Leave '' if not needed.
-  googleVerification: '',
+  googleVerification: 'UW-8lnpK7Nn0uUU8MOLOuc13WPUNbteB7p6ghJ5QGNU',
 
   // Kitchen-wide promises (home page marquee + footer)
   promises: ['No preservatives', 'No added colour', 'Pure jaggery, never sugar', 'Made fresh in small batches', 'Traditional family recipes', '100% vegetarian'],
