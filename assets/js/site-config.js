@@ -18,7 +18,7 @@ window.SITE = {
   siteUrl: 'https://manjuvg-hustle.github.io/homemade-foods/',
 
   // Google Analytics 4 measurement ID (e.g. 'G-XXXXXXXXXX'). Leave '' to turn off.
-  gaId: '',
+  gaId: 'G-0TKSKGPBH6',
   // Google Search Console verification code (the content="..." value). Leave '' if not needed.
   googleVerification: 'UW-8lnpK7Nn0uUU8MOLOuc13WPUNbteB7p6ghJ5QGNU',
 

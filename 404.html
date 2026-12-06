@@ -31,6 +31,12 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@500;600;700;800&family=Caveat:wght@600&family=Nunito:wght@400;600;700;800&display=swap">
   <link rel="stylesheet" href="assets/css/styles.css">
   
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0TKSKGPBH6"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0TKSKGPBH6');
+  /* Count WhatsApp / call taps as conversions */
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');
+  if(/wa\.me\//.test(h))gtag('event',a.hasAttribute('data-cart-send')?'send_order_whatsapp':(/^https:\/\/wa\.me\/\?/.test(h)?'share':'contact_whatsapp'),{link_url:h.split('?')[0]});
+  else if(/^tel:/.test(h))gtag('event','contact_call');},true);</script>
 </head>
 <body data-page="notfound">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
