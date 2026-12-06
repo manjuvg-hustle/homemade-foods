@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://manjuvg-hustle.github.io/homemade-foods/sitemap.xml

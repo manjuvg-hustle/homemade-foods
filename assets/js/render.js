@@ -13,7 +13,7 @@
   const strip = (s = '') => String(s).replace(/<[^>]+>/g, '');
   const icon = (name, cls = 'icon') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
   const wa = (text) => `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(text)}`;
-  const productUrl = (p) => `product.html?p=${encodeURIComponent(p.id)}`;
+  const productUrl = (p) => `${encodeURIComponent(p.id)}.html`;
   const minPrice = (p) => Math.min(...(p.pricing?.packs || []).map((k) => k.price));
   const listNames = (arr) => arr.length < 2 ? arr.join('') : `${arr.slice(0, -1).join(', ')} and ${arr[arr.length - 1]}`;
 
@@ -178,7 +178,7 @@
         <div class="container hero__grid">
           <div class="hero__copy">
             <p class="eyebrow reveal">Fresh · Homemade · Small batch</p>
-            <h1 class="hero__title reveal"><span class="hero__kicker">From our home kitchen</span>Taste of home, <span class="u-mark">made fresh</span></h1>
+            <h1 class="hero__title reveal"><span class="hero__kicker">Homemade ${esc(listNames(available.map((p) => p.name)))}</span>Taste of home, <span class="u-mark">made fresh</span></h1>
             <p class="lead reveal">Traditional ${esc(listNames(names))}, made in small batches the way our family always has. <strong>No preservatives, no shortcuts — order on WhatsApp in seconds.</strong></p>
             <div class="hero__actions reveal">
               <a class="btn btn--primary btn--lg" href="#products">Explore products ${icon('arrow')}</a>
@@ -399,13 +399,19 @@
   };
 
   /* ---------- Mount ---------- */
+  // Pages are pre-rendered to plain HTML by tools/build.mjs (for Google and
+  // link previews). If this page already has its content, leave it alone.
   const app = document.getElementById('app');
-  if (page === 'product') {
-    const id = new URLSearchParams(location.search).get('p');
-    const product = ALL.find((p) => p.id === id);
-    app.innerHTML = product ? renderProduct(product) : renderNotFound();
-  } else {
-    app.innerHTML = renderHome();
+  if (!app.hasAttribute('data-prerendered')) {
+    if (page === 'product') {
+      const id = document.body.dataset.product || new URLSearchParams(location.search).get('p');
+      const product = available.find((p) => p.id === id);
+      app.innerHTML = product ? renderProduct(product) : renderNotFound();
+    } else if (page === 'notfound') {
+      app.innerHTML = renderNotFound();
+    } else {
+      app.innerHTML = renderHome();
+    }
   }
 
   // Expose helpers for cart.js

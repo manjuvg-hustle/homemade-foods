@@ -17,6 +17,11 @@ window.SITE = {
   // Public address of the website (used when people share it)
   siteUrl: 'https://manjuvg-hustle.github.io/homemade-foods/',
 
+  // Google Analytics 4 measurement ID (e.g. 'G-XXXXXXXXXX'). Leave '' to turn off.
+  gaId: '',
+  // Google Search Console verification code (the content="..." value). Leave '' if not needed.
+  googleVerification: '',
+
   // Kitchen-wide promises (home page marquee + footer)
   promises: ['No preservatives', 'No added colour', 'Pure jaggery, never sugar', 'Made fresh in small batches', 'Traditional family recipes', '100% vegetarian'],
 };

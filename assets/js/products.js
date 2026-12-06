@@ -9,6 +9,9 @@
    - status: 'available'   → full page, prices and ordering
              'coming-soon' → shown as "Coming soon" with a
                              "Tell me when it's ready" button
+   - `seo` (optional) sets the Google title/description for the page.
+   - After editing, run:  node tools/build.mjs   (GitHub also runs it
+     automatically when you push.)
    - Images are optional. Without one, the site draws a jar in the
      product's colour with its name on the label.
    ========================================================= */
@@ -26,6 +29,12 @@ window.PRODUCTS = [
       { lang: 'te', text: 'పులిహోర' },
     ],
     aka: 'Also known as pulihora or chintapandu pulihora paste',
+    // Search engines & link previews (optional; falls back to name + tagline)
+    seo: {
+      title: 'Puliyogare Gojju (Pulihora Paste) – Homemade Tamarind Rice Mix',
+      description: 'Homemade Andhra-style puliyogare gojju (pulihora / tamarind rice paste) made with pure jaggery, hand-roasted spices and no preservatives. Mix 2 spoons into hot rice. 100 g from ₹69 – order on WhatsApp.',
+      category: 'Tamarind rice paste',
+    },
     tagline: 'Tamarind rice paste. Two spoons into hot rice and lunch is ready in five minutes.',
     intro: 'Tamarind rice paste, slow-cooked with pure jaggery and hand-roasted spices. <strong>Two spoons into hot rice — lunch is ready in five minutes.</strong>',
     color: '#C0321F',                  // accent colour for this product
@@ -112,6 +121,11 @@ window.PRODUCTS = [
       { lang: 'te', text: 'పల్లీ పొడి' },
     ],
     aka: 'Also known as palli podi, senga pudi or shenga chutney pudi',
+    seo: {
+      title: 'Groundnut Chutney Pudi (Palli Podi) – Homemade Peanut Chutney Powder',
+      description: 'Homemade Andhra-style groundnut chutney pudi (palli podi, shenga chutney powder): 80% roasted peanut, pure jaggery and fresh garlic. No preservatives. For idli, dosa and rice. 100 g from ₹69 – order on WhatsApp.',
+      category: 'Chutney powder',
+    },
     tagline: 'Roasted peanut chutney powder. 80% groundnut, sweetened with jaggery, sharpened with fresh garlic.',
     intro: 'Roasted peanut chutney powder, ground fresh at home. Eighty percent groundnut, sweetened with jaggery and sharpened with fresh garlic. <strong>Just five ingredients — no filler, no preservatives.</strong>',
     color: '#B4661E',
