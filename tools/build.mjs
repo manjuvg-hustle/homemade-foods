@@ -93,7 +93,8 @@ const head = ({ title, description, path, ogType = 'website', image = 'assets/im
   <meta name="description" content="${esc(description)}">
   <meta name="robots" content="${robots}">
   ${path !== null ? `<link rel="canonical" href="${esc(abs(path))}">` : ''}
-  <meta name="theme-color" content="#7A2A1C">${S.googleVerification ? `\n  <meta name="google-site-verification" content="${esc(S.googleVerification)}">` : ''}
+  <meta name="theme-color" content="#7A2A1C">${S.googleVerification ? `\n  <meta name="google-site-verification" content="${esc(S.googleVerification)}">` : ''}${S.bingVerification ? `
+  <meta name="msvalidate.01" content="${esc(S.bingVerification)}">` : ''}
 
   <meta property="og:type" content="${ogType}">
   <meta property="og:site_name" content="${esc(S.brand)}">

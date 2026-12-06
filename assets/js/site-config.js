@@ -20,6 +20,8 @@ window.SITE = {
   // Google Analytics 4 measurement ID (e.g. 'G-XXXXXXXXXX'). Leave '' to turn off.
   gaId: 'G-0TKSKGPBH6',
   // Google Search Console verification code (the content="..." value). Leave '' if not needed.
+  // Bing Webmaster Tools verification code (msvalidate.01). Leave '' if not needed.
+  bingVerification: '926DD11C920FBF2F83B12E1DDEB4848E',
   googleVerification: 'UW-8lnpK7Nn0uUU8MOLOuc13WPUNbteB7p6ghJ5QGNU',
 
   // Kitchen-wide promises (home page marquee + footer)
